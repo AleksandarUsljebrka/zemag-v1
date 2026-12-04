@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" href="img/zemag-logo.png">
+  <title>Zemag - montaža, demontaža i servis toranjskih kranova | Novi Beograd</title>
+  <meta name="description" content="Montiramo, demontiramo i popravljamo toranjske kranove Metalna, Potain i Liebherr. Kranove popravljamo od osamdesetih, Zemag postoji od 2006. Pozovite 063 225 932.">
+  <meta name="theme-color" content="#F3F1EC">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ============ Osnova ============ */
+    :root {
+      --bg: #F3F1EC;          /* topla, betonska off-white */
+      --bg-alt: #E8E5DE;      /* malo tamnija, za smenu sekcija */
+      --ink: #141617;         /* skoro crna */
+      --muted: #5A5E62;
+      --line: #D3CFC6;        /* 1px linije */
+      --accent: #F2A400;      /* žuta krana, blizu RAL 1007 i boje loga */
+      --accent-ink: #141617;  /* tekst na žutoj */
+      --dark: #2E3438;        /* antracit, blizu RAL 7016 */
+      --dark-line: #4A5156;
+
+      --font-head: "Archivo", "Arial Narrow", sans-serif;
+      --font-body: "IBM Plex Sans", system-ui, sans-serif;
+
+      --header: 76px;
+      --wrap: 1100px;
+      --gutter: 24px;
+      --pad: clamp(56px, 10vh, 96px);  /* vertikalni padding sekcije */
+      --ease: cubic-bezier(.7, 0, .2, 1);
+      --ease-out: cubic-bezier(.16, 1, .3, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; scroll-padding-top: var(--header); }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 1.125rem;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; }
+
+    .wrap {
+      width: 100%;
+      max-width: calc(var(--wrap) + var(--gutter) * 2);
+      margin: 0 auto;
+      padding: 0 var(--gutter);
+    }
+
+    /* Svaka sekcija = jedan ekran. Smena pozadina + linija = jasna granica. */
+    .panel {
+      min-height: calc(100svh - var(--header));
+      display: flex;
+      align-items: center;
+      padding: var(--pad) 0;
+      border-top: 1px solid var(--line);
+    }
+    .panel.alt { background: var(--bg-alt); }
+
+    /* Naslovi: line-height od 1 ostavlja mesta za kvačice (Š, Č, Ž, Ć) */
+    h1, h2, h3 {
+      font-family: var(--font-head);
+      font-stretch: 72%;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -.005em;
+      text-transform: uppercase;
+      margin: 0;
+    }
+    h2 { font-size: clamp(2.5rem, min(5.2vw, 8.5vh), 4.5rem); }
+    h3 { font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.05; }
+
+    p { margin: 0 0 1em; max-width: 65ch; }
+    p:last-child { margin-bottom: 0; }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: .8125rem;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 2px;
+      background: var(--accent);
+    }
+    .eyebrow b { color: var(--ink); font-weight: 600; }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: end;
+      margin-bottom: clamp(28px, 4.5vh, 56px);
+    }
+    .section-head p { color: var(--muted); }
+
+    /* ============ Dugmad ============ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 17px 26px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color .25s, color .25s, border-color .25s;
+    }
+    .btn svg { width: 18px; height: 18px; flex: none; }
+    .btn-primary { background: var(--accent); color: var(--accent-ink); }
+    .btn-primary:hover { background: var(--ink); color: var(--accent); }
+    .btn-ghost { border-color: var(--ink); color: var(--ink); background: transparent; }
+    .btn-ghost:hover { background: var(--ink); color: var(--bg); }
+    .btn .arrow { transition: transform .35s var(--ease-out); }
+    .btn:hover .arrow { transform: translateX(4px); }
+
+    /* ============ Header + kran-progres ============ */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: var(--header);
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+    }
+    .header .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 100%;
+    }
+    .logo img { height: 56px; width: auto; mix-blend-mode: multiply; }
+    .nav { display: flex; gap: 32px; }
+    .nav a {
+      position: relative;
+      font-size: .9375rem;
+      font-weight: 500;
+      text-decoration: none;
+      color: var(--muted);
+      transition: color .2s;
+    }
+    .nav a::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: -6px;
+      height: 2px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform .35s var(--ease-out);
+    }
+    .nav a:hover, .nav a.current { color: var(--ink); }
+    .nav a:hover::after, .nav a.current::after { transform: scaleX(1); transform-origin: left; }
+    .header .btn { padding: 12px 18px; }
+
+    /* strela krana: linija preko headera, mačka sa kukom prati skrol */
+    .jib {
+      position: absolute;
+      left: 0; right: 0; bottom: -1px;
+      height: 1px;
+      pointer-events: none;
+    }
+    .jib-fill {
+      position: absolute;
+      left: 0; top: 0;
+      height: 2px;
+      width: 100%;
+      background: var(--accent);
+      transform-origin: left;
+      transform: scaleX(0);
+    }
+    .trolley {
+      position: absolute;
+      top: -3px;
+      left: 0;
+      width: 22px;
+      will-change: transform;
+    }
+    .trolley svg { display: block; width: 22px; height: 30px; }
+
+    /* ============ 01 Hero ============ */
+    .hero { border-top: 0; }
+    .hero .wrap {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      grid-template-rows: 1fr auto;
+      column-gap: 56px;
+      min-height: calc(100svh - var(--header) - var(--pad) * 2);
+    }
+    .hero-text {
+      align-self: center;
+      padding: 0 0 24px;
+    }
+    .hero h1 {
+      font-size: clamp(3rem, min(6.4vw, 9.6vh), 6.5rem);
+      line-height: 1;
+    }
+    .hero-lead {
+      color: var(--muted);
+      font-size: 1.1875rem;
+      max-width: 46ch;
+      margin-top: 24px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+
+    .hero-media {
+      grid-column: 2;
+      grid-row: 1;
+      min-height: 320px;
+    }
+    .hero-media img { object-position: 60% center; }
+
+    .facts {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--line);
+      margin-top: 24px;
+    }
+    .fact {
+      padding: 18px 24px 0;
+      border-left: 1px solid var(--line);
+    }
+    .fact:first-child { border-left: 0; padding-left: 0; }
+    .fact strong {
+      display: block;
+      font-family: var(--font-head);
+      font-stretch: 72%;
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1.05;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .fact span { font-size: .9375rem; color: var(--muted); }
+
+    /* ============ 02 Izjava: tamni ekran, rečenica stoji, reči se pale ============ */
+    .statement {
+      height: 220vh;
+      background: var(--dark);
+      color: #F3F1EC;
+      border-top: 0;
+    }
+    .statement-pin {
+      position: sticky;
+      top: var(--header);
+      height: calc(100svh - var(--header));
+      display: flex;
+      align-items: center;
+    }
+    .statement .eyebrow { color: #9EA3A7; }
+    .statement-text {
+      font-family: var(--font-head);
+      font-stretch: 85%;
+      font-weight: 600;
+      font-size: clamp(1.875rem, min(4.2vw, 7vh), 3.75rem);
+      line-height: 1.15;
+      letter-spacing: -.01em;
+      max-width: 24ch;
+    }
+    .statement .w { opacity: .14; transition: opacity .25s linear; }
+    .statement .w.on { opacity: 1; }
+    .statement .mark { color: var(--accent); }
+    .statement-progress {
+      margin-top: 48px;
+      width: 160px;
+      height: 2px;
+      background: var(--dark-line);
+      overflow: hidden;
+    }
+    .statement-progress i {
+      display: block;
+      height: 100%;
+      background: var(--accent);
+      transform-origin: left;
+      transform: scaleX(0);
+    }
+
+    /* ============ 03 Usluge: lista levo, fotografija desno ============ */
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: stretch;
+    }
+    .svc-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+    .svc {
+      border-bottom: 1px solid var(--line);
+    }
+    .svc button {
+      display: grid;
+      grid-template-columns: 56px 1fr 24px;
+      align-items: center;
+      width: 100%;
+      padding: 22px 0;
+      background: none;
+      border: 0;
+      font: inherit;
+      color: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+    .svc-num {
+      font-family: var(--font-head);
+      font-stretch: 72%;
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--muted);
+      transition: color .3s;
+    }
+    .svc h3 { transition: color .3s; color: var(--muted); }
+    .svc .plus { width: 20px; height: 20px; color: var(--muted); transition: transform .5s var(--ease-out), color .3s; }
+    .svc.active .svc-num, .svc.active h3 { color: var(--ink); }
+    .svc.active .plus { transform: rotate(45deg); color: var(--ink); }
+    .svc button:hover h3 { color: var(--ink); }
+    .svc button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+    .svc-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows .6s var(--ease);
+    }
+    .svc.active .svc-body { grid-template-rows: 1fr; }
+    .svc-body > div { overflow: hidden; }
+    .svc-body p {
+      padding: 0 0 24px 56px;
+      color: var(--muted);
+      font-size: 1.0625rem;
+    }
+
+    .svc-frame {
+      position: relative;
+      overflow: hidden;
+      background: var(--line);
+      min-height: 420px;
+    }
+    .svc-frame img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      clip-path: inset(100% 0 0 0);
+      transform: scale(1.1);
+      transition: clip-path 1s var(--ease), transform 1.4s var(--ease-out);
+    }
+    .svc-frame img.on { clip-path: inset(0 0 0 0); transform: scale(1); z-index: 1; }
+    .svc-frame .tag {
+      position: absolute;
+      left: 0; bottom: 0;
+      z-index: 2;
+      padding: 10px 16px;
+      background: var(--accent);
+      font-size: .8125rem;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    /* ============ Maska za fotografije ============ */
+    .media { position: relative; overflow: hidden; }
+    .media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      clip-path: inset(100% 0 0 0);
+      transform: scale(1.14);
+      transition: clip-path 1.2s var(--ease), transform 1.6s var(--ease-out);
+      transition-delay: var(--d, 0s);
+    }
+    .media.in img { clip-path: inset(0 0 0 0); transform: scale(1); }
+
+    /* ============ 04 Detalji ============ */
+    .details {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    figure.detail { margin: 0; }
+    .detail .media { height: clamp(240px, 36vh, 420px); }
+    .detail figcaption {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 14px;
+      margin-top: 14px;
+      border-top: 1px solid var(--line);
+      font-size: .9375rem;
+    }
+    .detail figcaption span { color: var(--muted); }
+
+    /* ============ 05 Kranovi ============ */
+    .brands-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 56px;
+      align-items: stretch;
+    }
+    .brands { margin-top: 28px; border-top: 1px solid var(--line); }
+    .brand {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: baseline;
+      gap: 24px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand strong {
+      font-family: var(--font-head);
+      font-stretch: 62%;
+      font-weight: 900;
+      font-size: clamp(2.5rem, min(5vw, 6.6vh), 4.25rem);
+      line-height: 1;
+      letter-spacing: .01em;
+      text-transform: uppercase;
+    }
+    .brand span { color: var(--muted); font-size: .9375rem; text-align: right; }
+    .brands-note { margin-top: 20px; color: var(--muted); }
+    .brands-note a { color: var(--ink); font-weight: 600; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+    .brands-photo { min-height: 420px; }
+
+    /* ============ 06 Proces: vodoravna linija koja se puni ============ */
+    .steps {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+      list-style: none;
+      margin: 0;
+      padding: 40px 0 0;
+    }
+    .steps::before,
+    .steps::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; top: 7px;
+      height: 2px;
+      background: var(--line);
+    }
+    .steps::after {
+      background: var(--accent);
+      transform-origin: left;
+      transform: scaleX(0);
+      transition: transform 2s var(--ease);
+    }
+    .steps.in::after { transform: scaleX(1); }
+    .step { position: relative; }
+    .step::before {
+      content: "";
+      position: absolute;
+      left: 0; top: -40px;
+      width: 16px; height: 16px;
+      border: 2px solid var(--line);
+      background: var(--bg-alt);
+      border-radius: 50%;
+      transition: border-color .4s, background-color .4s;
+      transition-delay: var(--d, 0s);
+    }
+    .steps.in .step::before { border-color: var(--accent); background: var(--accent); }
+    .step-num {
+      font-size: .8125rem;
+      font-weight: 600;
+      letter-spacing: .14em;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .step h3 { margin-bottom: 14px; }
+    .step p { color: var(--muted); font-size: 1.0625rem; }
+
+    /* ============ 07 O nama ============ */
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: stretch;
+    }
+    .about-photo { min-height: 420px; }
+    .counter-row { display: flex; align-items: baseline; gap: 16px; margin-top: 32px; }
+    .counter {
+      font-family: var(--font-head);
+      font-stretch: 62%;
+      font-weight: 900;
+      font-size: clamp(4rem, min(8vw, 11vh), 7rem);
+      line-height: .85;
+    }
+    .counter-row span { color: var(--muted); max-width: 18ch; line-height: 1.4; }
+    .timeline { list-style: none; margin: 32px 0 0; padding: 0; }
+    .timeline li {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 24px;
+      padding: 14px 0;
+      border-top: 1px solid var(--line);
+    }
+    .timeline li:last-child { border-bottom: 1px solid var(--line); }
+    .timeline b {
+      font-family: var(--font-head);
+      font-stretch: 72%;
+      font-size: 1.625rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+    .timeline span { color: var(--muted); }
+
+    /* ============ 08 Galerija ============ */
+    .gallery {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 16px;
+      height: clamp(320px, 44vh, 600px);
+    }
+    .gallery .g-1 { grid-row: span 2; }
+
+    /* ============ 09 Kontakt ============ */
+    .contact {
+      background: var(--dark);
+      color: #F3F1EC;
+      border-top: 0;
+    }
+    .contact .eyebrow { color: #9EA3A7; }
+    .contact .eyebrow b { color: #F3F1EC; }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: start;
+    }
+    .contact h2 { margin-bottom: 24px; }
+    .contact p { color: #C9CCCE; }
+    .phone-big {
+      display: inline-block;
+      margin: 24px 0 0;
+      font-family: var(--font-head);
+      font-stretch: 72%;
+      font-weight: 800;
+      font-size: clamp(3rem, min(6vw, 10vh), 5rem);
+      line-height: 1.05;
+      color: var(--accent);
+      text-decoration: none;
+      background-image: linear-gradient(var(--accent), var(--accent));
+      background-size: 0 3px;
+      background-repeat: no-repeat;
+      background-position: 0 100%;
+      transition: background-size .5s var(--ease-out);
+      padding-bottom: 6px;
+    }
+    .phone-big:hover { background-size: 100% 3px; }
+    .contact-meta {
+      list-style: none;
+      margin: 32px 0 0;
+      padding: 0;
+      border-top: 1px solid var(--dark-line);
+    }
+    .contact-meta li {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 16px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--dark-line);
+      font-size: 1rem;
+    }
+    .contact-meta li span:first-child { color: #9EA3A7; }
+    .contact-meta a { text-decoration-color: var(--accent); text-underline-offset: 4px; }
+
+    form { display: grid; gap: 18px; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    label { display: grid; gap: 8px; font-size: .875rem; font-weight: 500; color: #C9CCCE; }
+    input, textarea {
+      width: 100%;
+      padding: 13px 16px;
+      border: 1px solid var(--dark-line);
+      border-radius: 6px;
+      background: transparent;
+      color: #F3F1EC;
+      font: inherit;
+      font-size: 1rem;
+      transition: border-color .2s;
+    }
+    textarea { min-height: 104px; resize: vertical; }
+    input:focus, textarea:focus { outline: none; border-color: var(--accent); }
+    input::placeholder, textarea::placeholder { color: #7D8387; }
+
+    fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+    legend { font-size: .875rem; font-weight: 500; color: #C9CCCE; margin-bottom: 10px; padding: 0; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip { position: relative; }
+    .chip input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
+    .chip span {
+      display: inline-block;
+      padding: 10px 16px;
+      border: 1px solid var(--dark-line);
+      border-radius: 6px;
+      font-size: .9375rem;
+      color: #E4E6E7;
+      cursor: pointer;
+      transition: border-color .2s, background-color .2s, color .2s;
+    }
+    .chip:hover span { border-color: #8A9095; }
+    .chip input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+    .chip input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .form-note { font-size: .875rem; color: #9EA3A7; margin: 0; }
+    .contact .btn-primary:hover { background: #F3F1EC; color: var(--ink); }
+
+    /* ============ Footer ============ */
+    .footer { padding: 32px 0; font-size: .875rem; color: var(--muted); }
+    .footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+    .footer a { text-decoration: none; }
+    .footer a:hover { color: var(--ink); }
+
+    .callbar { display: none; }
+
+    /* ============ Animacije ulaska ============ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .9s var(--ease-out), transform .9s var(--ease-out);
+      transition-delay: var(--d, 0s);
+    }
+    .reveal.in { opacity: 1; transform: none; }
+
+    /* Maska za redove naslova. Padding gore/dole + negativna margina
+       daju prostor za kvačice i repove slova, a raspored ostaje isti. */
+    .line {
+      display: block;
+      overflow: hidden;
+      padding: .14em 0 .06em;
+      margin: -.14em 0 -.06em;
+    }
+    .line > span {
+      display: block;
+      white-space: nowrap;
+      transform: translateY(115%);
+      transition: transform 1.1s var(--ease);
+      transition-delay: var(--d, 0s);
+    }
+    .loaded .line > span { transform: none; }
+
+    .hero-fade {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity .9s var(--ease-out), transform .9s var(--ease-out);
+      transition-delay: var(--d, .5s);
+    }
+    .loaded .hero-fade { opacity: 1; transform: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal, .hero-fade, .line > span, .media img, .svc-frame img, .steps::after, .step::before {
+        opacity: 1 !important;
+        transform: none !important;
+        clip-path: none !important;
+        transition: none !important;
+      }
+      .svc-frame img:not(.on) { opacity: 0 !important; }
+      .statement .w { opacity: 1; }
+      .trolley { display: none; }
+    }
+
+    /* Niži ekrani (laptopovi 720-820px): sve malo zbijenije, da sekcija stane u ekran */
+    @media (min-width: 769px) and (max-height: 820px) {
+      :root { --pad: 40px; }
+      body { font-size: 1.0625rem; }
+      h2 { font-size: clamp(2.25rem, min(5vw, 7.6vh), 4rem); }
+      .eyebrow { margin-bottom: 16px; }
+      .section-head { margin-bottom: 24px; }
+      .hero-lead { font-size: 1.0625rem; margin-top: 18px; }
+      .hero-actions { margin-top: 24px; }
+      .fact { padding-top: 14px; }
+      .fact strong { font-size: 1.625rem; }
+      .svc button { padding: 15px 0; }
+      .svc-body p { padding-bottom: 16px; font-size: 1rem; }
+      .svc-frame { min-height: 320px; }
+      .detail .media { height: 40vh; }
+      .detail figcaption { margin-top: 10px; padding-top: 10px; }
+      .brands { margin-top: 20px; }
+      .brand { padding: 8px 0; }
+      .brand strong { font-size: clamp(2rem, 5.4vh, 3.25rem); }
+      .brands-grid h2 { font-size: clamp(2rem, 6.4vh, 3.5rem); }
+      .brands-photo, .about-photo { min-height: 300px; }
+      .counter-row { margin-top: 20px; }
+      .counter { font-size: 9vh; }
+      .timeline { margin-top: 20px; }
+      .timeline li { padding: 10px 0; }
+      .timeline b { font-size: 1.375rem; }
+      .step p { font-size: 1rem; }
+      .phone-big { font-size: 8.5vh; margin-top: 16px; }
+      .contact h2 { margin-bottom: 16px; }
+      .contact-meta { margin-top: 20px; }
+      .contact-meta li { padding: 10px 0; }
+      form { gap: 14px; }
+      .row-2 { gap: 14px; }
+      input, textarea { padding: 11px 14px; }
+      textarea { min-height: 76px; }
+    }
+
+    /* ============ Responsive ============ */
+    @media (max-width: 960px) {
+      .nav { gap: 20px; }
+      .details { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .steps { grid-template-columns: 1fr 1fr; row-gap: 56px; }
+      .steps::before, .steps::after { display: none; }
+    }
+
+    @media (max-width: 768px) {
+      :root { --gutter: 20px; --header: 64px; --pad: 80px; }
+      body { font-size: 1.0625rem; padding-bottom: 72px; }
+
+      /* na telefonu sekcije idu prirodnom visinom, smena pozadina ih i dalje deli */
+      .panel { min-height: 0; display: block; }
+
+      .nav, .header .btn { display: none; }
+      .logo img { height: 44px; }
+
+      .hero .wrap { grid-template-columns: 1fr; grid-template-rows: auto; min-height: 0; }
+      .hero-text { padding: 0; }
+      .hero-media { grid-column: 1; grid-row: auto; margin-top: 40px; aspect-ratio: 4 / 3; min-height: 0; }
+      .facts { grid-template-columns: 1fr 1fr; margin-top: 0; border-top: 0; }
+      .fact { padding: 20px 16px 20px 0; border-left: 0; border-bottom: 1px solid var(--line); }
+      .fact:nth-child(even) { padding-left: 16px; border-left: 1px solid var(--line); }
+      .fact strong { font-size: 1.75rem; }
+
+      .statement { height: 200vh; }
+      .statement-pin { display: flex; }
+
+      .section-head, .services-grid, .brands-grid, .about, .contact-grid, .row-2 { grid-template-columns: 1fr; }
+      .section-head { gap: 16px; }
+
+      .services-grid { gap: 24px; }
+      .svc-frame { order: -1; min-height: 0; aspect-ratio: 4 / 3; }
+      .svc button { grid-template-columns: 44px 1fr 24px; }
+      .svc-body p { padding-left: 44px; }
+
+      .details { grid-template-columns: 1fr; gap: 32px; }
+      .detail .media { height: auto; aspect-ratio: 4 / 3; }
+
+      .brands-photo, .about-photo { min-height: 0; aspect-ratio: 4 / 3; }
+      .brand { grid-template-columns: 1fr; gap: 4px; }
+      .brand span { text-align: left; }
+
+      .steps { grid-template-columns: 1fr; padding: 0 0 0 40px; row-gap: 40px; }
+      .steps::before, .steps::after { display: block; left: 7px; right: auto; top: 0; bottom: 0; width: 2px; height: auto; }
+      .steps::after { transform-origin: top; transform: scaleY(0); }
+      .steps.in::after { transform: scaleY(1); }
+      .step::before { left: -40px; top: 2px; }
+
+      .timeline li { grid-template-columns: 80px 1fr; gap: 16px; }
+
+      .gallery { grid-template-columns: 1fr 1fr; grid-template-rows: none; height: auto; gap: 12px; }
+      .gallery > * { aspect-ratio: 1 / 1; }
+      .gallery .g-1 { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 4 / 3; }
+
+      .contact-grid { gap: 56px; }
+      .contact-meta li { grid-template-columns: 1fr; gap: 2px; }
+
+      .callbar {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        position: fixed;
+        left: 0; right: 0; bottom: 0;
+        z-index: 60;
+        padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+        background: var(--bg);
+        border-top: 1px solid var(--line);
+      }
+      .callbar .btn { justify-content: center; padding: 14px 12px; min-width: 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header class="header">
+    <div class="wrap">
+      <a href="#top" class="logo" aria-label="Zemag, početak strane">
+        <img src="img/zemag-logo.png" alt="Zemag" width="640" height="297">
+      </a>
+
+      <nav class="nav" aria-label="Glavna navigacija">
+        <a href="#usluge">Usluge</a>
+        <a href="#kranovi">Kranovi</a>
+        <a href="#proces">Kako radimo</a>
+        <a href="#o-nama">O nama</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+
+      <a href="tel:+38163225932" class="btn btn-primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>
+        063 225 932
+      </a>
+    </div>
+
+    <!-- strela krana: mačka sa kukom ide sleva nadesno dok skrolujete -->
+    <div class="jib" aria-hidden="true">
+      <div class="jib-fill"></div>
+      <div class="trolley">
+        <svg viewBox="0 0 22 30" fill="none" stroke="#141617" stroke-width="1.5" stroke-linecap="round">
+          <rect x="3" y="1" width="16" height="6" rx="1" fill="#F2A400" stroke="#141617"/>
+          <line x1="11" y1="7" x2="11" y2="19"/>
+          <path d="M11 19v4a3 3 0 1 1-3-3"/>
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ================= 01 HERO ================= -->
+    <section class="panel hero">
+      <div class="wrap">
+        <div class="hero-text">
+          <h1>
+            <span class="line"><span>Kad kran</span></span>
+            <span class="line"><span style="--d:.08s">stane, stane</span></span>
+            <span class="line"><span style="--d:.16s">i gradilište.</span></span>
+          </h1>
+          <p class="hero-lead hero-fade">Montiramo, demontiramo i popravljamo toranjske kranove. Menjamo delove i na hidrauličnim dizalicama.</p>
+          <div class="hero-actions hero-fade" style="--d:.6s">
+            <a href="tel:+38163225932" class="btn btn-primary">Pozovite 063 225 932</a>
+            <a href="#kontakt" class="btn btn-ghost">
+              Pošaljite upit
+              <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="media hero-media" data-reveal>
+          <img src="img/montaza-autodizalica.jpg" alt="Montaža toranjskog krana uz pomoć autodizalice na gradilištu" width="2200" height="1650" fetchpriority="high">
+        </div>
+
+        <div class="facts">
+          <div class="fact reveal" data-reveal>
+            <strong>Od 80-ih</strong>
+            <span>popravljamo kranove</span>
+          </div>
+          <div class="fact reveal" data-reveal style="--d:.08s">
+            <strong>2006.</strong>
+            <span>osnovali smo Zemag u Beogradu</span>
+          </div>
+          <div class="fact reveal" data-reveal style="--d:.16s">
+            <strong>Hidraulika</strong>
+            <span>servisiramo i hidraulične dizalice</span>
+          </div>
+          <div class="fact reveal" data-reveal style="--d:.24s">
+            <strong>Delovi</strong>
+            <span>veliki izbor na lageru</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 02 IZJAVA ================= -->
+    <section class="statement" aria-label="Zašto kranovi staju">
+      <div class="statement-pin">
+        <div class="wrap">
+          <p class="statement-text" data-words>Posle nekoliko sezona na gradilištu metal se zamara. Ležaj počne da kucka, kočnica da kasni, kabl da puca. <span class="mark">Mi nađemo šta je popustilo i zamenimo deo.</span></p>
+          <div class="statement-progress" aria-hidden="true"><i></i></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 03 USLUGE ================= -->
+    <section id="usluge" class="panel">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2 class="reveal" data-reveal>Šta radimo</h2>
+          </div>
+          <p class="reveal" data-reveal style="--d:.1s">Od dana kad kran stigne na gradilište do dana kad ga kamion odveze. Između toga ga servisiramo kad zatreba.</p>
+        </div>
+
+        <div class="services-grid">
+          <ol class="svc-list reveal" data-reveal>
+            <li class="svc active" data-img="0">
+              <button type="button" aria-expanded="true">
+                <span class="svc-num">01</span>
+                <h3>Montaža</h3>
+                <svg class="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>
+              </button>
+              <div class="svc-body"><div><p>Postavljamo kran na gradilištu. Slažemo sekcije stuba, podižemo strelu i protivstrelu, povezujemo elektriku. Pre nego što kran predamo rukovaocu, proverimo kočnice i graničnike.</p></div></div>
+            </li>
+            <li class="svc" data-img="1">
+              <button type="button" aria-expanded="false">
+                <span class="svc-num">02</span>
+                <h3>Demontaža i premeštanje</h3>
+                <svg class="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>
+              </button>
+              <div class="svc-body"><div><p>Kad se zgrada završi, kran mora da ode. Rastavljamo ga deo po deo i spremamo za kamion. Ako treba, isti kran montiramo na sledećem gradilištu.</p></div></div>
+            </li>
+            <li class="svc" data-img="2">
+              <button type="button" aria-expanded="false">
+                <span class="svc-num">03</span>
+                <h3>Servis i popravke</h3>
+                <svg class="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>
+              </button>
+              <div class="svc-body"><div><p>Menjamo bilo koji deo krana: ležajeve, koturove, reduktore, motore, delove u elektro-ormanu. Servisiramo i hidraulične dizalice.</p></div></div>
+            </li>
+            <li class="svc" data-img="3">
+              <button type="button" aria-expanded="false">
+                <span class="svc-num">04</span>
+                <h3>Rezervni delovi</h3>
+                <svg class="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>
+              </button>
+              <div class="svc-body"><div><p>Imamo veliki izbor rezervnih delova. Recite nam model krana i koji deo tražite, pa vam odmah kažemo da li ga imamo.</p></div></div>
+            </li>
+          </ol>
+
+          <div class="svc-frame">
+            <img class="on" src="img/montaza-strele.jpg" alt="Montaža strele toranjskog krana" width="1050" height="1400">
+            <img src="img/transport-krana.jpg" alt="Delovi demontiranog krana na kamionu, spremni za transport" loading="lazy" width="1600" height="1200">
+            <img src="img/montaza-stub.jpg" alt="Rad na stubu toranjskog krana" loading="lazy" width="1050" height="1400">
+            <img src="img/detalj-kotur.jpg" alt="Kotur sa ležajem, rezervni deo za kran" loading="lazy" width="900" height="1200">
+            <span class="tag">01 Montaža</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 04 DETALJI ================= -->
+    <section id="detalji" class="panel alt">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2 class="reveal" data-reveal>Ovo se ne vidi sa ulice</h2>
+          </div>
+          <p class="reveal" data-reveal style="--d:.1s">Sa ulice se vidi strela na nebu. Kvar je obično ovde dole: u motoru, u reduktoru ili u ormanu sa automatima.</p>
+        </div>
+
+        <div class="details">
+          <figure class="detail">
+            <div class="media" data-reveal><img src="img/detalj-motor.jpg" alt="Motor krana sa kočnicom, okačen o kuku" loading="lazy" width="896" height="1200"></div>
+            <figcaption>Motor sa kočnicom <span>A</span></figcaption>
+          </figure>
+          <figure class="detail">
+            <div class="media" data-reveal style="--d:.1s"><img src="img/detalj-reduktor.jpg" alt="Zupčanici reduktora" loading="lazy" width="900" height="1200"></div>
+            <figcaption>Reduktor <span>B</span></figcaption>
+          </figure>
+          <figure class="detail">
+            <div class="media" data-reveal style="--d:.2s"><img src="img/detalj-elektroorman.jpg" alt="Elektro-orman krana sa automatima i kontaktorima" loading="lazy" width="1200" height="900"></div>
+            <figcaption>Elektro-orman <span>C</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 05 KRANOVI ================= -->
+    <section id="kranovi" class="panel">
+      <div class="wrap brands-grid">
+        <div>
+          <h2 class="reveal" data-reveal>Na kojim kranovima radimo</h2>
+
+          <div class="brands">
+            <div class="brand reveal" data-reveal>
+              <strong>Metalna</strong>
+              <span>Maribor</span>
+            </div>
+            <div class="brand reveal" data-reveal style="--d:.1s">
+              <strong>Potain</strong>
+              <span>Francuska</span>
+            </div>
+            <div class="brand reveal" data-reveal style="--d:.2s">
+              <strong>Liebherr</strong>
+              <span>Nemačka</span>
+            </div>
+          </div>
+
+          <p class="brands-note reveal" data-reveal>Vaš kran je druge marke? <a href="#kontakt">Javite nam model</a> i reći ćemo vam da li možemo da ga preuzmemo.</p>
+        </div>
+
+        <div class="media brands-photo" data-reveal>
+          <img src="img/kran-visina.jpg" alt="Toranjski kran snimljen odozdo, na pozadini neba" loading="lazy" width="1050" height="1400">
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 06 PROCES ================= -->
+    <section id="proces" class="panel alt">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2 class="reveal" data-reveal>Od poziva do krana koji radi</h2>
+          </div>
+          <p class="reveal" data-reveal style="--d:.1s">Četiri koraka. Cenu i rok znate pre nego što krenemo.</p>
+        </div>
+
+        <ol class="steps" data-reveal>
+          <li class="step" style="--d:.1s">
+            <h3>Pozovete nas</h3>
+            <p>Recite nam gde je gradilište, koji je kran i šta se dešava. Pošaljite i fotografiju natpisne pločice krana, iz nje vidimo model i godinu.</p>
+          </li>
+          <li class="step" style="--d:.6s">
+            <h3>Dolazimo na gradilište</h3>
+            <p>Pregledamo kran i kažemo vam šta je problem i koji deo treba zameniti.</p>
+          </li>
+          <li class="step" style="--d:1.1s">
+            <h3>Dobijete cenu i rok</h3>
+            <p>Pre početka radova znate koliko košta i koliko traje. Ako deo imamo na lageru, rok je kraći.</p>
+          </li>
+          <li class="step" style="--d:1.6s">
+            <h3>Radimo i predajemo kran</h3>
+            <p>Kad završimo, zajedno sa vama proverimo kran i predamo ga rukovaocu.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= 07 O NAMA ================= -->
+    <section id="o-nama" class="panel">
+      <div class="wrap about">
+        <div>
+          <h2 class="reveal" data-reveal>Kranovi su nam posao od osamdesetih</h2>
+
+          <div class="counter-row reveal" data-reveal>
+            <div class="counter" data-count="20">0</div>
+            <span>godina radimo pod imenom Zemag</span>
+          </div>
+
+          <ul class="timeline">
+            <li class="reveal" data-reveal><b>80-e</b><span>Počinjemo da popravljamo kranove.</span></li>
+            <li class="reveal" data-reveal><b>2006.</b><span>Osnivamo Zemag u Beogradu.</span></li>
+            <li class="reveal" data-reveal><b>Danas</b><span>Radimo iz Novog Beograda, na gradilištima stambenih zgrada, poslovnih objekata i solitera.</span></li>
+          </ul>
+        </div>
+
+        <div class="media about-photo" data-reveal>
+          <img src="img/kran-soliteri.jpg" alt="Toranjski kran pored solitera u izgradnji" loading="lazy" width="1600" height="1200">
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 08 GALERIJA ================= -->
+    <section id="galerija" class="panel alt">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2 class="reveal" data-reveal>Sa gradilišta</h2>
+          </div>
+          <p class="reveal" data-reveal style="--d:.1s">Fotografije smo slikali sami, na gradilištu i iz kabine krana.</p>
+        </div>
+
+        <div class="gallery">
+          <div class="media g-1" data-reveal><img src="img/pogled-iz-kabine.jpg" alt="Pogled iz kabine krana na veliko gradilište sa više kranova" loading="lazy" width="1800" height="1350"></div>
+          <div class="media" data-reveal style="--d:.08s"><img src="img/kran-novi-beograd.jpg" alt="Toranjski kran između stambenih kula" loading="lazy" width="900" height="1200"></div>
+          <div class="media" data-reveal style="--d:.16s"><img src="img/kran-teret.jpg" alt="Toranjski kran podiže teret na gradilištu" loading="lazy" width="1800" height="1350"></div>
+          <div class="media" data-reveal style="--d:.24s"><img src="img/kranovi-naselje.jpg" alt="Više toranjskih kranova iznad novog naselja" loading="lazy" width="1600" height="1200"></div>
+          <div class="media" data-reveal style="--d:.32s"><img src="img/kran-zgrada.jpg" alt="Kran pored zgrade u izgradnji" loading="lazy" width="1600" height="1200"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 09 KONTAKT ================= -->
+    <section id="kontakt" class="panel contact">
+      <div class="wrap contact-grid">
+        <div>
+          <h2 class="reveal" data-reveal>Kran stoji? Pozovite.</h2>
+          <p class="reveal" data-reveal>Za hitan kvar najbrže je telefonom. Za montažu, demontažu ili delove možete i da pošaljete upit.</p>
+
+          <a href="tel:+38163225932" class="phone-big reveal" data-reveal>063 225 932</a>
+
+          <ul class="contact-meta reveal" data-reveal>
+            <li><span>Adresa</span><span><a href="https://www.google.com/maps/search/?api=1&amp;query=Dr+Ivana+Ribara+72,+11070+Novi+Beograd" target="_blank" rel="noopener">Dr Ivana Ribara 72, 11070 Novi Beograd</a></span></li>
+            <li><span>Telefon</span><span><a href="tel:+38163225932">+381 63 225 932</a></span></li>
+            <li><span>Firma</span><span>GR Zemag, građevinska radnja</span></li>
+          </ul>
+        </div>
+
+        <form id="upit" class="reveal" data-reveal style="--d:.1s" novalidate>
+          <div class="row-2">
+            <label>Ime i prezime
+              <input type="text" name="ime" autocomplete="name" required>
+            </label>
+            <label>Telefon
+              <input type="tel" name="telefon" autocomplete="tel" required>
+            </label>
+          </div>
+
+          <div class="row-2">
+            <label>Lokacija gradilišta
+              <input type="text" name="lokacija" placeholder="npr. Zemun, Batajnički drum">
+            </label>
+            <label>Kran (marka i model)
+              <input type="text" name="kran" placeholder="npr. Potain MC 85">
+            </label>
+          </div>
+
+          <fieldset>
+            <legend>Šta vam treba</legend>
+            <div class="chips">
+              <label class="chip"><input type="checkbox" name="usluga" value="Montaža"><span>Montaža</span></label>
+              <label class="chip"><input type="checkbox" name="usluga" value="Demontaža"><span>Demontaža</span></label>
+              <label class="chip"><input type="checkbox" name="usluga" value="Servis / popravka"><span>Servis / popravka</span></label>
+              <label class="chip"><input type="checkbox" name="usluga" value="Rezervni deo"><span>Rezervni deo</span></label>
+            </div>
+          </fieldset>
+
+          <label>Opišite ukratko
+            <textarea name="poruka" placeholder="Šta se dešava sa kranom, ili koji deo tražite"></textarea>
+          </label>
+
+          <div>
+            <button type="submit" class="btn btn-primary">
+              Pošaljite upit
+              <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+          <p class="form-note" id="form-note">Javljamo vam se na broj koji ostavite.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="wrap">
+      <span>© 2026 GR Zemag · Dr Ivana Ribara 72, Novi Beograd</span>
+      <a href="tel:+38163225932">063 225 932</a>
+    </div>
+  </footer>
+
+  <!-- mobilna traka: poziv je uvek na dohvat palca -->
+  <div class="callbar">
+    <a href="tel:+38163225932" class="btn btn-primary">Pozovite</a>
+    <a href="#kontakt" class="btn btn-ghost">Pošaljite upit</a>
+  </div>
+
+  <script>
+    (function () {
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* ---- hero ulazi posle učitavanja ---- */
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () { document.body.classList.add('loaded'); });
+      });
+
+      /* ---- elementi ulaze kad dođu u ekran ---- */
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          e.target.classList.add('in');
+          var c = e.target.querySelector('[data-count]');
+          if (c) countUp(c);
+          io.unobserve(e.target);
+        });
+      }, { rootMargin: '0px 0px -12% 0px', threshold: 0.05 });
+      document.querySelectorAll('[data-reveal]').forEach(function (el) { io.observe(el); });
+
+      /* ---- brojač ---- */
+      function countUp(el) {
+        var target = +el.dataset.count, start = null, dur = 1400;
+        if (reduce) { el.textContent = target; return; }
+        function tick(t) {
+          if (!start) start = t;
+          var p = Math.min((t - start) / dur, 1);
+          el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+          if (p < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      }
+
+      /* ---- usluge: klik ili prelaz mišem menja tekst i fotografiju ---- */
+      var svcs = document.querySelectorAll('.svc');
+      var frameImgs = document.querySelectorAll('.svc-frame img');
+      var tag = document.querySelector('.svc-frame .tag');
+      function openSvc(li) {
+        svcs.forEach(function (s) {
+          var on = s === li;
+          s.classList.toggle('active', on);
+          s.querySelector('button').setAttribute('aria-expanded', on);
+        });
+        var i = +li.dataset.img;
+        frameImgs.forEach(function (img, k) { img.classList.toggle('on', k === i); });
+        tag.textContent = li.querySelector('.svc-num').textContent + ' ' + li.querySelector('h3').textContent;
+      }
+      svcs.forEach(function (li) {
+        li.querySelector('button').addEventListener('click', function () { openSvc(li); });
+        li.addEventListener('mouseenter', function () {
+          if (window.matchMedia('(hover: hover)').matches) openSvc(li);
+        });
+      });
+
+      /* ---- izjava: reči se pale redom dok sekcija stoji ---- */
+      var words = [];
+      document.querySelectorAll('[data-words]').forEach(function (p) {
+        (function split(node) {
+          Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+            if (n.nodeType === 3) {
+              var frag = document.createDocumentFragment();
+              n.textContent.split(/(\s+)/).forEach(function (part) {
+                if (!part) return;
+                if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+                var s = document.createElement('span');
+                s.className = 'w'; s.textContent = part;
+                frag.appendChild(s); words.push(s);
+              });
+              n.replaceWith(frag);
+            } else if (n.nodeType === 1) split(n);
+          });
+        })(p);
+      });
+      var statement = document.querySelector('.statement');
+      var statementBar = document.querySelector('.statement-progress i');
+
+      /* ---- skrol: strela u headeru, izjava, aktivni link ---- */
+      var fill = document.querySelector('.jib-fill');
+      var trolley = document.querySelector('.trolley');
+      var navLinks = document.querySelectorAll('.nav a');
+      var sections = Array.prototype.map.call(navLinks, function (a) { return document.querySelector(a.getAttribute('href')); });
+      var ticking = false;
+
+      function onScroll() {
+        var vh = window.innerHeight;
+        var max = document.documentElement.scrollHeight - vh;
+        var p = max > 0 ? Math.min(window.scrollY / max, 1) : 0;
+
+        fill.style.transform = 'scaleX(' + p + ')';
+        trolley.style.transform = 'translateX(' + (p * (window.innerWidth - 22)) + 'px)';
+
+        if (statement && words.length) {
+          var r = statement.getBoundingClientRect();
+          var travel = r.height - vh;
+          var sp = travel > 0 ? Math.max(0, Math.min(1, (-r.top + vh * 0.15) / travel)) : 1;
+          var lit = reduce ? words.length : Math.round(sp * words.length);
+          words.forEach(function (w, i) { w.classList.toggle('on', i < lit); });
+          statementBar.style.transform = 'scaleX(' + sp + ')';
+        }
+
+        var current = -1;
+        sections.forEach(function (s, i) {
+          if (s && s.getBoundingClientRect().top < vh * 0.5) current = i;
+        });
+        navLinks.forEach(function (a, i) { a.classList.toggle('current', i === current); });
+
+        ticking = false;
+      }
+      window.addEventListener('scroll', function () {
+        if (!ticking) { requestAnimationFrame(onScroll); ticking = true; }
+      }, { passive: true });
+      window.addEventListener('resize', onScroll);
+      onScroll();
+
+      /* ---- forma: sastavi poruku ----
+         Upišite email firme ovde. Dok je prazno, forma otvara SMS
+         ka 063 225 932 sa popunjenom porukom (radi na telefonu). */
+      var EMAIL = '';
+      var PHONE = '+38163225932';
+
+      document.getElementById('upit').addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var f = ev.target, note = document.getElementById('form-note');
+        if (!f.ime.value.trim() || !f.telefon.value.trim()) {
+          note.textContent = 'Upišite ime i broj telefona da bismo mogli da vas pozovemo.';
+          note.style.color = '#F2A400';
+          return;
+        }
+        var usluge = Array.prototype.map.call(f.querySelectorAll('input[name=usluga]:checked'), function (c) { return c.value; }).join(', ');
+        var text =
+          'Upit sa sajta\n' +
+          'Ime: ' + f.ime.value + '\n' +
+          'Telefon: ' + f.telefon.value + '\n' +
+          (f.lokacija.value ? 'Lokacija: ' + f.lokacija.value + '\n' : '') +
+          (f.kran.value ? 'Kran: ' + f.kran.value + '\n' : '') +
+          (usluge ? 'Treba: ' + usluge + '\n' : '') +
+          (f.poruka.value ? '\n' + f.poruka.value : '');
+
+        if (EMAIL) {
+          location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Upit sa sajta - ' + f.ime.value) + '&body=' + encodeURIComponent(text);
+        } else {
+          location.href = 'sms:' + PHONE + '?&body=' + encodeURIComponent(text);
+        }
+        note.style.color = '';
+        note.textContent = 'Otvorili smo vam poruku sa upitom. Samo je pošaljite.';
+      });
+    })();
+  </script>
+</body>
+</html>
